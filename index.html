@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahil Kapali | Portfolio</title>
+<meta name="description" content="Projects, skills and CV of Sahil Kapali, Computer Engineering student at Tribhuvan University.">
+<meta property="og:title" content="Sahil Kapali | Portfolio">
+<meta property="og:description" content="Machine learning and full stack web projects.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--ink:#10231f;--soft:#47605a;--line:#c3d1cc;--hero:#0e4a42;--mark:#ff7a59;--card:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1816;--ink:#e8f1ee;--soft:#9fb8b1;--line:#27403a;--hero:#123a34;--card:#132522;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:1.05rem/1.65 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:64rem;margin:auto;padding:0 1.5rem}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+header{background:var(--hero);color:#fff;padding:1.5rem 0 4rem}
+nav{display:flex;gap:1.75rem;flex-wrap:wrap}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15}
+h1{font-size:clamp(3rem,10vw,6.5rem);margin:4rem 0 1rem}
+header p{font-size:1.3rem;max-width:32rem}
+section{display:grid;grid-template-columns:13rem 1fr;gap:1rem 2rem;padding-top:4.5rem}
+h2{font-size:1.7rem}
+.project{display:block;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--hero);padding:1.25rem 1.5rem;margin-bottom:1rem;text-decoration:none;transition:border-color .2s}
+.project:hover{border-color:var(--mark)}
+h3{font-size:1.3rem;margin-bottom:.35rem}
+.project span{display:block;margin-top:.6rem;font-size:.95rem;color:var(--soft)}
+ul{padding-left:1.2rem}li,#skills p{margin-bottom:.6rem}
+footer{margin-top:5rem;padding:3rem 0;background:var(--hero);color:#fff;font-size:1.2rem}
+@media (max-width:44rem){section{grid-template-columns:1fr}}
+
+:root[data-theme="dark"]{--bg:#0c1816;--ink:#e8f1ee;--soft:#9fb8b1;--line:#27403a;--hero:#123a34;--card:#132522;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f3f6f4;--ink:#10231f;--soft:#47605a;--line:#c3d1cc;--hero:#0e4a42;--card:#fff;color-scheme:light}
+button{font:inherit;cursor:pointer;background:none;color:inherit;border:1px solid currentColor;border-radius:2rem;padding:.3rem 1rem}
+button:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+button[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:#10231f}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--mark);z-index:9}
+#filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.project{transition:transform .25s,border-color .25s,opacity .5s}
+.project:hover{transform:translateX(8px)}
+.project[hidden]{display:none}
+#top{position:fixed;right:1rem;bottom:1rem;background:var(--hero);color:#fff}
+#top[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+h1,header p,.cta{animation:rise .8s both}header p{animation-delay:.15s}.cta{animation-delay:.3s}.js section{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.js section.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.cta a{border:1px solid #fff;border-radius:2rem;padding:.5rem 1.25rem;text-decoration:none}
+.cta a:first-child{background:#fff;color:#0e4a42}
+details{margin-top:.75rem}summary{cursor:pointer;font-weight:600}
+#mail{display:grid;gap:.75rem;max-width:30rem;margin-top:1.5rem}
+input,textarea{font:inherit;padding:.6rem .8rem;border:0;border-radius:.4rem;background:#fff;color:#10231f}
+header p.slogan{font-family:"Fraunces",Georgia,serif;font-size:1.6rem;margin-top:2.5rem;border-left:5px solid var(--mark);padding-left:1rem;animation-delay:.3s}
+nav{position:sticky}
+body>nav{top:0;z-index:5;background:var(--hero);color:#fff;padding:.8rem 1.5rem;justify-content:center;align-items:center}
+body>nav a.on{color:var(--mark)}
+section{scroll-margin-top:5rem}
+header{background-image:radial-gradient(circle 18rem at var(--x,80%) var(--y,20%),#ffffff24,transparent)}
+#search{width:100%;margin-bottom:1rem;border:1px solid var(--line)}
+#count{color:var(--soft);margin-bottom:1rem}
+#skills button{margin:0 .4rem .4rem 0}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme="dark"]{--bg:#070a18;--ink:#e6ecff;--soft:#9aa6cf;--line:#26305c;--hero:#0a0f26;--card:#0e1430cc;--mark:#35e6ff;--glow:#8b5cff;color-scheme:dark}
+:root[data-theme="light"]{--bg:#eef1fc;--ink:#101636;--soft:#4a5480;--line:#c2c9ea;--hero:#161e4d;--card:#fff;--mark:#35e6ff;color-scheme:light}
+body{font-family:"Space Grotesk",system-ui,sans-serif;background-image:linear-gradient(#6b7cff14 1px,transparent 1px),linear-gradient(90deg,#6b7cff14 1px,transparent 1px);background-size:44px 44px}
+h1,h2,h3,header p.slogan{font-family:"Space Grotesk",system-ui,sans-serif}
+header{position:relative;overflow:hidden;min-height:88vh}
+header .wrap{position:relative}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+h1{text-shadow:0 0 30px #8b5cffaa}
+header p.slogan{border-color:var(--mark)}
+.cta a{border-color:var(--mark);box-shadow:0 0 14px #35e6ff55;transition:box-shadow .25s}
+.cta a:hover{box-shadow:0 0 28px #35e6ff}
+.cta a:first-child{background:var(--mark);color:#070a18}
+body>nav{border-bottom:1px solid #35e6ff55}
+.project{border-radius:.9rem;border-left-width:1px;backdrop-filter:blur(8px)}
+.project:hover{box-shadow:0 0 30px #8b5cff66;border-color:var(--mark)}
+h2{text-shadow:0 0 18px #35e6ff66}
+#progress{background:linear-gradient(90deg,var(--mark),var(--glow));box-shadow:0 0 10px var(--mark)}
+input,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+footer #mail input,footer #mail textarea{background:#070a18;color:#e6ecff}
+</style>
+<style>
+header{min-height:72vh;display:flex;flex-direction:column;justify-content:center}
+header>.wrap{width:100%}
+h1{margin-top:0;letter-spacing:-.03em}
+header p.slogan{margin:0 0 .5rem}
+.cta{margin-top:2rem}
+figure{margin:1rem 0 0}
+figcaption{font-size:.95rem;color:var(--soft)}
+.meter{margin-top:.4rem;padding:.3rem .6rem;font-size:.9rem;border-radius:.3rem;background:linear-gradient(90deg,#8b5cff55 var(--v),#8b5cff14 var(--v))}
+.code{display:inline-block;margin-top:.75rem;font-weight:600;color:var(--mark)}
+:root[data-theme="light"] main{--mark:#4b2fc9}
+:root[data-theme="light"] h2{text-shadow:none}
+header p.slogan{font-size:clamp(1.35rem,1rem + 2.2vw,2.4rem);line-height:1.3;max-width:22em;text-wrap:balance}
+.slogan span{display:inline-block;cursor:default;transition:transform .2s,color .2s,text-shadow .2s}
+.slogan span.lit,.slogan span:hover{color:var(--mark);transform:translateY(-4px);text-shadow:0 0 18px #35e6ffaa}
+header p.who{font-size:clamp(1.15rem,1rem + 1vw,1.6rem);font-weight:600;color:#35e6ff;margin:-.5rem 0 1rem}
+#menu{display:none}
+h3,#skills p{overflow-wrap:anywhere}
+@media (max-width:44rem){
+  body>nav{justify-content:space-between;gap:0 1rem;padding:.6rem 1.25rem}
+  #menu{display:block}
+  body>nav a{display:none;width:100%;padding:.7rem 0;border-top:1px solid #35e6ff33}
+  body>nav.open a{display:block}
+  body>nav>button:not(#menu){display:none;margin:.5rem 0}
+  body>nav.open>button{display:block}
+  section{grid-template-columns:minmax(0,1fr);padding-top:3rem}
+  header{min-height:0;padding:3rem 0}
+  .cta a{width:100%;text-align:center}
+  .project{padding:1.1rem}
+  button,summary{min-height:44px}
+  #filters button{flex:1;white-space:nowrap;padding:.3rem .5rem}
+  #top{font-size:.85rem}
+}
+@media (hover:none){.project:active{border-color:var(--mark);box-shadow:0 0 30px #8b5cff66}}
+</style>
+<style>
+/* sun and moon theme switch */
+body>nav>button#theme{display:inline-flex;align-items:center;gap:.6rem;border:0;padding:.3rem 0;min-height:44px}
+.track{position:relative;width:3.8rem;height:2rem;border-radius:2rem;background:linear-gradient(#070a18,#2a1d63);box-shadow:0 0 0 1px #35e6ff88,0 0 14px #8b5cff66;transition:background .4s}
+.track::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle 1.5px at 22% 30%,#fff 98%,#0000),radial-gradient(circle 1px at 38% 68%,#fff 98%,#0000),radial-gradient(circle 1px at 14% 62%,#fff 98%,#0000);transition:opacity .4s}
+.knob{position:absolute;top:.25rem;left:.25rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#e6ecff;transform:translateX(1.8rem);transition:transform .4s cubic-bezier(.5,1.6,.4,1),background .4s,box-shadow .4s}
+.knob::after{content:"";position:absolute;width:1.15rem;height:1.15rem;border-radius:50%;top:-.1rem;left:-.15rem;background:#1b1542;transition:transform .4s}
+.knob{overflow:hidden}
+#theme[aria-checked="false"] .track{background:linear-gradient(#4aa8ff,#bfe6ff)}
+#theme[aria-checked="false"] .track::before{opacity:0}
+#theme[aria-checked="false"] .knob{transform:none;background:#ffd23f;box-shadow:0 0 12px #ffd23f}
+#theme[aria-checked="false"] .knob::after{transform:scale(0)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
+<style>
+/* navbar */
+body>nav{gap:.3rem;background:#0a0f26cc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px #0006;padding:.6rem max(1.25rem,calc((100% - 61rem)/2))}
+body>nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#0000,#35e6ff,#8b5cff,#0000)}
+body>nav strong{display:grid;place-items:center;width:2.6rem;height:2.6rem;margin-right:auto;border-radius:.8rem;background:linear-gradient(135deg,#35e6ff,#8b5cff);color:#070a18;font-size:1.1rem;box-shadow:0 0 18px #8b5cff88}
+body>nav a{padding:.4rem .85rem;border-radius:2rem;text-decoration:none;color:#c9d3f5;transition:color .2s,background .2s,box-shadow .2s}
+body>nav a:hover{color:#fff;background:#8b5cff33}
+body>nav a.on{color:#fff;background:linear-gradient(90deg,#35e6ff33,#8b5cff55);box-shadow:inset 0 0 0 1px #35e6ff88,0 0 14px #35e6ff44}
+body>nav>button#theme{margin-left:auto}
+.mode{min-width:2.6rem;text-align:left;font-size:.95rem}
+@media (max-width:44rem){
+  body>nav{padding:.6rem 1.25rem}
+  body>nav a{border-top:0;border-radius:.7rem;padding:.7rem .9rem}
+  body>nav>button#theme{margin:.4rem 0}
+  body>nav:not(.open)>button#theme{display:none}
+  #menu{border-color:#35e6ff88}
+}
+@media (min-width:44.01rem) and (max-width:62rem){body>nav{gap:.1rem;padding-inline:1rem}body>nav a{padding:.4rem .55rem;font-size:.98rem}.mode{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><strong>SK</strong><a href="#">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#study">Education</a><a href="#contact">Contact</a></nav>
+  <h1 id="name">Sahil Kapali</h1>
+  <p class="who">Computer Engineering Student</p>
+  <div class="cta"><a href="#work">See my projects</a><a href="resume.pdf" download="Sahil-Kapali-CV.pdf">Download my CV</a></div>
+  <p class="slogan">Turning data into decisions and ideas into software.</p>
+</div></header>
+<main class="wrap">
+  <section id="about"><h2>About</h2><div><p id="aboutText"></p></div></section>
+  <section id="work"><h2>Projects</h2><div><div id="projects"></div></div></section>
+  <section><h2>Skills</h2><div><div id="skills"></div></div></section>
+  <section id="experience"><h2>Experience</h2><div><h3>KathFOSS hackathon, Team Lumos</h3><p>Our team built CareSphere, an AI care companion prototype with document support, reminders and an SOS feature.</p></div></section>
+  <section id="study"><h2>Education</h2><div><ul id="education"></ul></div></section>
+  <section><h2>Training and achievements</h2><div><ul id="achievements"></ul></div></section>
+</main>
+<footer id="contact"><div class="wrap"><h2>Contact</h2><p id="links"></p>
+  <form id="mail">
+    <input name="from" placeholder="Your name" aria-label="Your name" required>
+    <input name="subject" placeholder="Subject" aria-label="Subject" required>
+    <textarea name="body" rows="4" placeholder="Message" aria-label="Message" required></textarea>
+    <button>Open in email app</button>
+  </form></div></footer>
+
+<script>
+/* ===== EDIT ONLY THIS PART ===== */
+const me = {
+  name: "Sahil Kapali",
+  about: "I'm an AI/ML Engineer intern candidate and a fourth-year Computer Engineering student at Tribhuvan University. I build end-to-end machine learning projects, from data preparation and model tuning to deployment with FastAPI and Streamlit. I'm also a full stack developer and a lifelong learner.",
+  skills: {
+    "Languages": "Python, JavaScript, TypeScript, SQL, HTML, CSS, C, C++",
+    "Web and backend": "React, Next.js, Node.js, Express, FastAPI, Socket.IO, JWT, Tailwind CSS, Material-UI",
+    "Machine learning and AI": "Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn, Streamlit, Gemini API",
+    "Databases and tools": "MongoDB, PostgreSQL, MySQL, Git, GitHub, Postman, Vercel, Render"
+  },
+  email: "sahilkapali@gmail.com",
+  linkedin: "https://linkedin.com/in/sahil-kapali-2694a0411",
+  github: "sahilkapali",
+  projects: [
+    ["Smart Project Management Platform","Project planning, Kanban tasks and real-time collaboration, with Gemini-powered insights and meeting summaries.","MERN, TypeScript, Socket.IO","Smart-Project-Management-and-Collaboration-Platform"],
+    ["Telecom Customer Churn Prediction","Random Forest model that raised churn recall from 49.2% to 83%, with a Streamlit app suggesting retention actions.","Python, Scikit-learn","Simple-Telco-Churn-Predictor"],
+    ["Mental Health Score Predictor","Regression pipeline trained on 5,000 student records, served through FastAPI to a web frontend.","Python, FastAPI","mental-health-score-predictor"],
+    ["SONAR Rock vs Mine Prediction","Logistic regression classifier on 60 sonar signal features, with a Streamlit interface.","Python, Streamlit","SONAR-rock-or-mine-predictor"],
+    ["KathFOSS Community Website","Official site of the KathFOSS community, covering events, workshops and open source.","Next.js, Tailwind CSS","kathfoss-web"],
+    ["E-Commerce Web Application","Online store with login, roles, search, cart, checkout and an admin dashboard.","MERN, JWT",""]
+  ].map(([name, description, tech, repo]) => ({ name, description, tech, url: repo && "https://github.com/sahilkapali/" + repo })),
+  education: ["Bachelor in Computer Engineering, Tribhuvan University, 2023 to 2027 (expected)"],
+  achievements: [
+    "MERN Stack Training, Broadway Infosys",
+    "The Fundamentals of Digital Marketing, Google Digital Garage",
+    "Graphics Design Course, Maya Animation Academy"
+  ]
+};
+/* =============================== */
+
+const $ = id => document.getElementById(id);
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.appendChild(el);
+  return el;
+}
+
+document.title = me.name + " | Portfolio";
+$("name").textContent = me.name;
+$("aboutText").textContent = me.about;
+Object.entries(me.skills).forEach(([group, list]) => {
+  const p = add($("skills"), "p");
+  add(p, "strong", group + ": ");
+  p.append(list);
+});
+["education", "achievements"].forEach(id => me[id].forEach(t => add($(id), "li", t)));
+
+[["Email", me.email && "mailto:" + me.email],
+ ["GitHub", me.github && "https://github.com/" + me.github],
+ ["LinkedIn", me.linkedin]].forEach(([label, url]) => {
+  if (!url) return;
+  add($("links"), "a", label).href = url;
+  $("links").append("\u2003");
+});
+
+const more = {
+  "Smart Project Management Platform": "Express and TypeScript REST services with MongoDB, JWT login, role-based access and Cloudinary storage.",
+  "Telecom Customer Churn Prediction": "7,043 records, leak-free scaling and 5-fold grid search. F1 63%, accuracy 74%.",
+  "Mental Health Score Predictor": "Compared linear regression with random forest using randomized hyperparameter search.",
+  "SONAR Rock vs Mine Prediction": "Includes input validation and shows prediction confidence.",
+  "E-Commerce Web Application": "Includes inventory and order management. Code is not yet on GitHub."
+};
+function show(list) {
+  const box = $("projects");
+  box.textContent = "";
+  if (!list.length) add(box, "p", "Projects will appear here soon.");
+  list.forEach(p => {
+    const row = add(box, "div", "", "project");
+    add(row, "h3", p.name);
+    add(row, "p", p.description);
+    add(row, "span", p.tech);
+    if (p.name.includes("Churn")) {
+      const f = add(row, "figure");
+      add(f, "figcaption", "Churn recall: share of leaving customers the model catches");
+      [["Before tuning", 49.2], ["After tuning", 83]].forEach(([label, v]) => {
+        add(f, "div", label + " " + v + "%", "meter").style.setProperty("--v", v + "%");
+      });
+    }
+    if (more[p.name] || p.url) {
+      const d = add(row, "details");
+      add(d, "summary", "View details");
+      if (more[p.name]) add(d, "p", more[p.name]);
+      else d.remove();
+      if (p.url) add(row, "a", "View code on GitHub", "code").href = p.url;
+    }
+  });
+}
+
+show(me.projects);
+</script>
+<script>
+const root = document.documentElement;
+
+// light / dark switch
+try { root.dataset.theme = localStorage.getItem("theme") || "dark"; } catch {}
+const theme = add(document.querySelector("nav"), "button");
+theme.id = "theme";
+theme.type = "button";
+theme.setAttribute("role", "switch");
+theme.setAttribute("aria-label", "Dark theme");
+theme.innerHTML = '<span class="track" aria-hidden="true"><span class="knob"></span></span><span class="mode" aria-hidden="true"></span>';
+const sync = () => {
+  const dark = root.dataset.theme !== "light";
+  theme.setAttribute("aria-checked", dark);
+  theme.querySelector(".mode").textContent = dark ? "Dark" : "Light";
+};
+sync();
+theme.onclick = () => {
+  const flip = () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+    sync();
+  };
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return flip();
+  // the new theme spreads out in a circle from the switch
+  const r = theme.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(flip).ready.then(() => root.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+    { duration: 600, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
+  )).catch(() => {});
+};
+
+// project filters
+const rows = [...$("projects").children];
+const filters = document.createElement("div");
+filters.id = "filters";
+$("projects").before(filters);
+["All", "AI and ML", "Web"].forEach((label, i) => {
+  const b = add(filters, "button", label);
+  b.setAttribute("aria-pressed", i === 0);
+  b.onclick = () => {
+    [...filters.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    rows.forEach((row, n) => {
+      const ml = me.projects[n].tech.includes("Python");
+      row.hidden = i === 1 ? !ml : i === 2 ? ml : false;
+    });
+  };
+});
+
+// copy email
+const copy = add($("links"), "button", "Copy email");
+copy.onclick = () => navigator.clipboard.writeText(me.email)
+  .then(() => copy.textContent = "Copied", () => copy.textContent = me.email);
+
+// scroll progress and back to top
+const progress = add(document.body, "div");
+progress.id = "progress";
+const top_ = add(document.body, "button", "Back to top");
+top_.id = "top";
+top_.hidden = true;
+top_.onclick = () => scrollTo({ top: 0 });
+addEventListener("scroll", () => {
+  const max = root.scrollHeight - innerHeight;
+  progress.style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+  top_.hidden = scrollY < 500;
+}, { passive: true });
+
+// reveal sections
+if ("IntersectionObserver" in window) {
+  root.classList.add("js");
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add("seen");
+  }), { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll("section").forEach(x => seen.observe(x));
+}
+</script>
+<script>
+$("mail").onsubmit = e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  location.href = "mailto:" + me.email + "?subject=" + encodeURIComponent(f.namedItem("subject").value) +
+    "&body=" + encodeURIComponent(f.namedItem("body").value + "\n\nFrom " + f.namedItem("from").value);
+};
+</script>
+<script>
+const nav = document.querySelector("nav");
+document.body.prepend(nav);
+
+// highlight the section on screen
+addEventListener("scroll", () => {
+  let current = "";
+  document.querySelectorAll("section[id], footer[id]").forEach(x => { if (x.getBoundingClientRect().top < innerHeight / 3) current = x.id; });
+  nav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + current));
+}, { passive: true });
+
+// soft light follows the pointer
+const head = document.querySelector("header");
+head.onpointermove = e => {
+  const b = head.getBoundingClientRect();
+  head.style.setProperty("--x", e.clientX - b.left + "px");
+  head.style.setProperty("--y", e.clientY - b.top + "px");
+};
+
+// search projects, also from the skill buttons
+const search = document.createElement("input");
+search.id = "search";
+search.type = "search";
+search.placeholder = "Search projects, for example Python or React";
+search.setAttribute("aria-label", "Search projects");
+filters.after(search);
+const count = document.createElement("p");
+count.id = "count";
+count.setAttribute("aria-live", "polite");
+search.after(count);
+let kind = 0;
+function apply() {
+  const q = search.value.trim().toLowerCase();
+  let shown = 0;
+  rows.forEach((row, i) => {
+    const p = me.projects[i], ml = p.tech.includes("Python");
+    const text = [p.name, p.description, p.tech, more[p.name]].join(" ").toLowerCase();
+    row.hidden = (kind === 1 && !ml) || (kind === 2 && ml) || !text.includes(q);
+    if (!row.hidden) shown++;
+  });
+  count.textContent = shown ? shown + " of " + rows.length + " projects shown" : "No projects match. Try another word.";
+}
+[...filters.children].forEach((b, i) => b.onclick = () => {
+  kind = i;
+  [...filters.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+  apply();
+});
+search.oninput = apply;
+apply();
+
+$("skills").textContent = "";
+Object.entries(me.skills).forEach(([group, list]) => {
+  add($("skills"), "h3", group);
+  const box = add($("skills"), "p");
+  list.split(", ").forEach(skill => {
+    add(box, "button", skill).onclick = () => {
+      filters.children[0].click();
+      search.value = skill;
+      apply();
+      $("work").scrollIntoView();
+    };
+  });
+});
+</script>
+<script>
+// moving neural network behind the heading
+(() => {
+  const hero = document.querySelector("header"), c = document.createElement("canvas"), g = c.getContext("2d");
+  c.id = "net";
+  c.setAttribute("aria-hidden", "true");
+  hero.prepend(c);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let dots = [], visible = true;
+  function size() {
+    c.width = hero.clientWidth;
+    c.height = hero.clientHeight;
+    dots = Array.from({ length: Math.min(80, c.width / 15 | 0) }, () => ({
+      x: Math.random() * c.width, y: Math.random() * c.height,
+      dx: Math.random() - .5, dy: Math.random() - .5
+    }));
+  }
+  function draw() {
+    g.clearRect(0, 0, c.width, c.height);
+    dots.forEach((a, i) => {
+      a.x += a.dx * .6; a.y += a.dy * .6;
+      if (a.x < 0 || a.x > c.width) a.dx *= -1;
+      if (a.y < 0 || a.y > c.height) a.dy *= -1;
+      g.fillStyle = "#35e6ff";
+      g.fillRect(a.x - 1.5, a.y - 1.5, 3, 3);
+      for (const b of dots.slice(i + 1)) {
+        const far = Math.hypot(a.x - b.x, a.y - b.y);
+        if (far < 120) {
+          g.strokeStyle = "rgba(139,92,255," + (1 - far / 120) + ")";
+          g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+        }
+      }
+    });
+    if (!still && visible) requestAnimationFrame(draw);
+  }
+  addEventListener("resize", () => { if (c.width === hero.clientWidth) return; size(); if (still) draw(); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => {
+    const was = visible;
+    visible = e.isIntersecting;
+    if (visible && !was && !still) draw();
+  }).observe(hero);
+  size();
+  draw();
+})();
+</script>
+<script>
+(() => {
+  const nav = document.querySelector("body>nav");
+  const menu = document.createElement("button");
+  menu.id = "menu";
+  menu.textContent = "Menu";
+  menu.setAttribute("aria-expanded", "false");
+  nav.querySelector("strong").after(menu);
+  const set = open => {
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", open);
+    menu.textContent = open ? "Close" : "Menu";
+  };
+  menu.onclick = () => set(!nav.classList.contains("open"));
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => set(false)));
+})();
+</script>
+<script>
+// slogan words light up under a mouse or finger
+(() => {
+  const line = document.querySelector(".slogan");
+  const words = line.textContent.trim().split(" ");
+  line.textContent = "";
+  words.forEach((w, i) => { if (i) line.append(" "); add(line, "span", w); });
+  const light = e => {
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    [...line.children].forEach(x => x.classList.toggle("lit", x === hit));
+  };
+  line.onpointerdown = line.onpointermove = light;
+  line.onpointerleave = line.onpointercancel = () => [...line.children].forEach(x => x.classList.remove("lit"));
+})();
+</script>
+<script>
+// Home scrolls to the top itself, without relying on the "#" link
+document.querySelector('body>nav a[href="#"]').addEventListener("click", e => {
+  e.preventDefault();
+  scrollTo({ top: 0 });
+});
+</script>
+</body>
+</html>
