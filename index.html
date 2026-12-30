@@ -7,7 +7,10 @@
 <meta name="description" content="Projects, skills and CV of Sahil Kapali, Computer Engineering student at Tribhuvan University.">
 <meta property="og:title" content="Sahil Kapali | Portfolio">
 <meta property="og:description" content="Machine learning and full stack web projects.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<meta property="og:url" content="https://sahilkapali.com.np/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://sahilkapali.com.np/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2335e6ff'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23070a18'%3ESK%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#f3f6f4;--ink:#10231f;--soft:#47605a;--line:#c3d1cc;--hero:#0e4a42;--mark:#ff7a59;--card:#fff;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0c1816;--ink:#e8f1ee;--soft:#9fb8b1;--line:#27403a;--hero:#123a34;--card:#132522;color-scheme:dark}}
@@ -136,6 +139,11 @@ body>nav>button#theme{display:inline-flex;align-items:center;gap:.6rem;border:0;
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 </style>
 <style>
+/* contact form */
+#mail button{justify-self:start;min-height:44px;padding:.5rem 1.5rem;background:var(--mark);border-color:var(--mark);color:#070a18;font-weight:600}
+#mail button:disabled{opacity:.6;cursor:wait}
+#status{overflow-wrap:anywhere}
+
 /* navbar */
 body>nav{gap:.3rem;background:#0a0f26cc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px #0006;padding:.6rem max(1.25rem,calc((100% - 61rem)/2))}
 body>nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#0000,#35e6ff,#8b5cff,#0000)}
@@ -153,6 +161,29 @@ body>nav>button#theme{margin-left:auto}
   #menu{border-color:#35e6ff88}
 }
 @media (min-width:44.01rem) and (max-width:62rem){body>nav{gap:.1rem;padding-inline:1rem}body>nav a{padding:.4rem .55rem;font-size:.98rem}.mode{display:none}}
+</style>
+<style>
+/* motion */
+.cta{margin-bottom:1.75rem}
+#mail{grid-template-columns:minmax(0,1fr)}input,textarea{min-width:0;width:100%}
+h1{background:linear-gradient(100deg,#fff 20%,#35e6ff 40%,#8b5cff 60%,#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:rise .8s both,shine 7s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+header p.who{min-height:1.7em}
+.caret{border-right:2px solid;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2::after{content:"";display:block;width:0;height:3px;margin-top:.35rem;background:linear-gradient(90deg,#35e6ff,#8b5cff);transition:width .8s .2s}
+section.seen h2::after,footer h2::after{width:3.5rem}
+.project{background-image:radial-gradient(circle 14rem at var(--mx,-20rem) var(--my,-20rem),#35e6ff26,transparent)}
+.meter{background-repeat:no-repeat}
+#skills button{transition:transform .2s,box-shadow .2s,border-color .2s}
+#skills button:hover{transform:translateY(-4px);border-color:var(--mark);box-shadow:0 6px 16px #8b5cff66}
+input,textarea{transition:box-shadow .25s,transform .25s}
+input:focus,textarea:focus{outline:2px solid #35e6ff;box-shadow:0 0 22px #35e6ff55;transform:translateY(-2px)}
+.ring,.spark{position:fixed;pointer-events:none;z-index:20;border-radius:50%}
+.ring{width:3rem;height:3rem;margin:-1.5rem;border:2px solid #35e6ff}
+.spark{width:8px;height:8px;margin:-4px}
+@media (max-width:44rem){header p.who{min-height:3.4em}h1{font-size:clamp(2.6rem,15vw,4.5rem)}}
 </style>
 </head>
 <body>
@@ -172,11 +203,18 @@ body>nav>button#theme{margin-left:auto}
   <section><h2>Training and achievements</h2><div><ul id="achievements"></ul></div></section>
 </main>
 <footer id="contact"><div class="wrap"><h2>Contact</h2><p id="links"></p>
-  <form id="mail">
-    <input name="from" placeholder="Your name" aria-label="Your name" required>
+  <p>Send me a message and I’ll reply by email.</p>
+  <form id="mail" action="https://api.web3forms.com/submit" method="POST">
+    <!-- Paste your key from web3forms.com below -->
+    <input type="hidden" name="access_key" value="3a5e0de6-d831-4ddf-9ada-9a8ca50adb6b">
+    <input type="hidden" name="from_name" value="Portfolio website">
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+    <input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+    <input type="email" name="email" placeholder="Your email, so I can reply" aria-label="Your email" autocomplete="email" required>
     <input name="subject" placeholder="Subject" aria-label="Subject" required>
-    <textarea name="body" rows="4" placeholder="Message" aria-label="Message" required></textarea>
-    <button>Open in email app</button>
+    <textarea name="message" rows="5" placeholder="Message" aria-label="Message" required></textarea>
+    <button>Send message</button>
+    <p id="status" role="status"></p>
   </form></div></footer>
 
 <script>
@@ -229,8 +267,7 @@ Object.entries(me.skills).forEach(([group, list]) => {
 });
 ["education", "achievements"].forEach(id => me[id].forEach(t => add($(id), "li", t)));
 
-[["Email", me.email && "mailto:" + me.email],
- ["GitHub", me.github && "https://github.com/" + me.github],
+[["GitHub", me.github && "https://github.com/" + me.github],
  ["LinkedIn", me.linkedin]].forEach(([label, url]) => {
   if (!url) return;
   add($("links"), "a", label).href = url;
@@ -350,11 +387,25 @@ if ("IntersectionObserver" in window) {
 }
 </script>
 <script>
-$("mail").onsubmit = e => {
+// send the message from the page itself
+$("mail").onsubmit = async e => {
   e.preventDefault();
-  const f = e.target.elements;
-  location.href = "mailto:" + me.email + "?subject=" + encodeURIComponent(f.namedItem("subject").value) +
-    "&body=" + encodeURIComponent(f.namedItem("body").value + "\n\nFrom " + f.namedItem("from").value);
+  const form = e.target, button = form.querySelector("button"), status = $("status");
+  button.disabled = true;
+  button.textContent = "Sending…";
+  status.textContent = "";
+  try {
+    const res = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message);
+    form.reset();
+    status.textContent = "Message sent. Thank you!";
+    window.burst?.(button);
+  } catch {
+    status.textContent = "Your message was not sent. Please try again, or write to " + me.email + ".";
+  }
+  button.disabled = false;
+  button.textContent = "Send message";
 };
 </script>
 <script>
@@ -365,6 +416,7 @@ document.body.prepend(nav);
 addEventListener("scroll", () => {
   let current = "";
   document.querySelectorAll("section[id], footer[id]").forEach(x => { if (x.getBoundingClientRect().top < innerHeight / 3) current = x.id; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = "contact";
   nav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + current));
 }, { passive: true });
 
@@ -438,12 +490,19 @@ Object.entries(me.skills).forEach(([group, list]) => {
       dx: Math.random() - .5, dy: Math.random() - .5
     }));
   }
+  let at = null;
+  hero.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); at = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+  ["pointerleave", "pointercancel"].forEach(t => hero.addEventListener(t, () => at = null));
   function draw() {
     g.clearRect(0, 0, c.width, c.height);
     dots.forEach((a, i) => {
       a.x += a.dx * .6; a.y += a.dy * .6;
       if (a.x < 0 || a.x > c.width) a.dx *= -1;
       if (a.y < 0 || a.y > c.height) a.dy *= -1;
+      if (at && Math.hypot(a.x - at.x, a.y - at.y) < 170) {
+        g.strokeStyle = "#35e6ff";
+        g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(at.x, at.y); g.stroke();
+      }
       g.fillStyle = "#35e6ff";
       g.fillRect(a.x - 1.5, a.y - 1.5, 3, 3);
       for (const b of dots.slice(i + 1)) {
@@ -504,6 +563,81 @@ document.querySelector('body>nav a[href="#"]').addEventListener("click", e => {
   e.preventDefault();
   scrollTo({ top: 0 });
 });
+</script>
+<script>
+// motion and interaction, skipped for people who prefer reduced motion
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // typing job titles
+  const who = document.querySelector(".who");
+  const titles = [who.textContent, "Machine Learning Builder", "Full Stack Developer"];
+  who.textContent = "";
+  add(who, "span", titles[0], "sr");
+  const typed = add(who, "span");
+  typed.setAttribute("aria-hidden", "true");
+  add(who, "span", "", "caret").setAttribute("aria-hidden", "true");
+  let t = 0, n = 0, step = 1;
+  (function type() {
+    n += step;
+    typed.textContent = titles[t].slice(0, n);
+    let wait = step > 0 ? 70 : 35;
+    if (n === titles[t].length) { step = -1; wait = 1800; }
+    else if (n === 0) { step = 1; t = (t + 1) % titles.length; }
+    setTimeout(type, wait);
+  })();
+
+  // items pop in as they are scrolled to
+  if ("IntersectionObserver" in window) {
+    const pop = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => {
+      pop.unobserve(e.target);
+      const meter = e.target.matches(".meter");
+      e.target.animate(meter
+        ? [{ backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%" }]
+        : [{ opacity: 0, translate: "0 2rem", scale: .92 }, { opacity: 1, translate: "0 0", scale: 1 }],
+        { duration: meter ? 1400 : 600, delay: Math.min(i * 60, 600), easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+    }));
+    document.querySelectorAll(".project,.meter,#skills button,main li,#mail>:not([type=hidden])").forEach(x => pop.observe(x));
+  }
+
+  // project cards tilt toward the mouse, buttons lean toward it
+  if (matchMedia("(hover: hover)").matches) {
+    const follow = (selector, move) => document.querySelectorAll(selector).forEach(el => {
+      el.onpointermove = e => {
+        const r = el.getBoundingClientRect();
+        move(el, (e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5, e.clientX - r.left, e.clientY - r.top);
+      };
+      el.onpointerleave = () => el.style.transform = "";
+    });
+    follow(".project", (el, x, y, px, py) => {
+      el.style.setProperty("--mx", px + "px");
+      el.style.setProperty("--my", py + "px");
+      el.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg) translateY(-4px)`;
+    });
+    follow(".cta a", (el, x, y) => el.style.transform = `translate(${x * 12}px,${y * 10}px)`);
+  }
+
+  // a ring on every press, sparks when a message is sent
+  const fly = (cls, x, y, frames, ms) => {
+    const d = add(document.body, "i", "", cls);
+    d.style.left = x + "px";
+    d.style.top = y + "px";
+    d.animate(frames, { duration: ms, easing: "ease-out", fill: "forwards" }).onfinish = () => d.remove();
+    return d;
+  };
+  addEventListener("pointerdown", e => {
+    if (e.target.closest("a,button,summary")) fly("ring", e.clientX, e.clientY, [{ scale: .2, opacity: 1 }, { scale: 1.6, opacity: 0 }], 500);
+  });
+  window.burst = from => {
+    const r = from.getBoundingClientRect();
+    for (let i = 0; i < 36; i++) {
+      const a = i / 36 * 2 * Math.PI, far = 60 + Math.random() * 100;
+      fly("spark", r.left + r.width / 2, r.top + r.height / 2,
+        [{ opacity: 1 }, { translate: `${Math.cos(a) * far}px ${Math.sin(a) * far}px`, opacity: 0 }], 900)
+        .style.background = i % 2 ? "#35e6ff" : "#8b5cff";
+    }
+  };
+})();
 </script>
 </body>
 </html>
