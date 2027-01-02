@@ -6,7 +6,7 @@
 <title>Sahil Kapali | Portfolio</title>
 <meta name="description" content="Projects, skills and CV of Sahil Kapali, Computer Engineering student at Tribhuvan University.">
 <meta property="og:title" content="Sahil Kapali | Portfolio">
-<meta property="og:description" content="Machine learning and full stack web projects.">
+<meta property="og:description" content="Projects, skills and CV of a Computer Engineering student.">
 <meta property="og:url" content="https://sahilkapali.com.np/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://sahilkapali.com.np/">
@@ -168,10 +168,6 @@ body>nav>button#theme{margin-left:auto}
 #mail{grid-template-columns:minmax(0,1fr)}input,textarea{min-width:0;width:100%}
 h1{background:linear-gradient(100deg,#fff 20%,#35e6ff 40%,#8b5cff 60%,#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:rise .8s both,shine 7s linear infinite}
 @keyframes shine{to{background-position:-250% 0}}
-header p.who{min-height:1.7em}
-.caret{border-right:2px solid;margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{border-color:transparent}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 h2::after{content:"";display:block;width:0;height:3px;margin-top:.35rem;background:linear-gradient(90deg,#35e6ff,#8b5cff);transition:width .8s .2s}
 section.seen h2::after,footer h2::after{width:3.5rem}
 .project{background-image:radial-gradient(circle 14rem at var(--mx,-20rem) var(--my,-20rem),#35e6ff26,transparent)}
@@ -183,7 +179,7 @@ input:focus,textarea:focus{outline:2px solid #35e6ff;box-shadow:0 0 22px #35e6ff
 .ring,.spark{position:fixed;pointer-events:none;z-index:20;border-radius:50%}
 .ring{width:3rem;height:3rem;margin:-1.5rem;border:2px solid #35e6ff}
 .spark{width:8px;height:8px;margin:-4px}
-@media (max-width:44rem){header p.who{min-height:3.4em}h1{font-size:clamp(2.6rem,15vw,4.5rem)}}
+@media (max-width:44rem){h1{font-size:clamp(2.6rem,15vw,4.5rem)}}
 </style>
 </head>
 <body>
@@ -221,7 +217,7 @@ input:focus,textarea:focus{outline:2px solid #35e6ff;box-shadow:0 0 22px #35e6ff
 /* ===== EDIT ONLY THIS PART ===== */
 const me = {
   name: "Sahil Kapali",
-  about: "I'm an AI/ML Engineer intern candidate and a fourth-year Computer Engineering student at Tribhuvan University. I build end-to-end machine learning projects, from data preparation and model tuning to deployment with FastAPI and Streamlit. I'm also a full stack developer and a lifelong learner.",
+  about: "I'm a fourth-year Computer Engineering student at Tribhuvan University. I build end-to-end machine learning projects, from data preparation and model tuning to deployment with FastAPI and Streamlit. I'm also a lifelong learner.",
   skills: {
     "Languages": "Python, JavaScript, TypeScript, SQL, HTML, CSS, C, C++",
     "Web and backend": "React, Next.js, Node.js, Express, FastAPI, Socket.IO, JWT, Tailwind CSS, Material-UI",
@@ -568,24 +564,6 @@ document.querySelector('body>nav a[href="#"]').addEventListener("click", e => {
 // motion and interaction, skipped for people who prefer reduced motion
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  // typing job titles
-  const who = document.querySelector(".who");
-  const titles = [who.textContent, "Machine Learning Builder", "Full Stack Developer"];
-  who.textContent = "";
-  add(who, "span", titles[0], "sr");
-  const typed = add(who, "span");
-  typed.setAttribute("aria-hidden", "true");
-  add(who, "span", "", "caret").setAttribute("aria-hidden", "true");
-  let t = 0, n = 0, step = 1;
-  (function type() {
-    n += step;
-    typed.textContent = titles[t].slice(0, n);
-    let wait = step > 0 ? 70 : 35;
-    if (n === titles[t].length) { step = -1; wait = 1800; }
-    else if (n === 0) { step = 1; t = (t + 1) % titles.length; }
-    setTimeout(type, wait);
-  })();
 
   // items pop in as they are scrolled to
   if ("IntersectionObserver" in window) {
